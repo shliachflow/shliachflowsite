@@ -35,11 +35,12 @@ Rules: buttons are amber, never blue. No color tokens outside this table.
 
 ## Components
 - **Buttons** (`.btn`): pill, Inter 600. `.btn-primary` amber; `.btn-ghost` white outline on dark; `.btn-ghost-dark` outline on light. Hover darkens or brightens border, active scales to 0.97.
+- **Contact pair**: every contact block offers WhatsApp (amber) and Book a Call (`.btn-light` on dark, `.btn-dark` on light) side by side.
 - **Services** (home): Websites as a full-width dark featured block with an amber left edge; remaining services in a two-column grid with no cards or borders; custom 48×48 stroked SVG icons in amber (no icon libraries); "Coming soon" / "Also available" use the small Inter label style.
 - **Portfolio cards**: screenshot thumb, platform badge, title, one line, "Visit Site →" in amber. Three-across grid for tiers with 3+ items; Troy camp is the featured wide card.
 - **Platform badges**: Custom Code (amber tint), ChabadOne/ChabadSuite (dark), Squarespace (neutral).
 - **Section label**: Inter 0.75rem uppercase, 0.08em tracking, amber, above a section title.
-- **Nav**: transparent over dark heroes, solid `--color-bg` once scrolled (also on subpages, keyed to the page hero). Amber WhatsApp pill. Floating WhatsApp button bottom right.
+- **Nav**: transparent over dark heroes, solid `--color-bg` once scrolled (also on subpages, keyed to the page hero). Amber "Let's Talk" pill, visible at every width, opening two choices: WhatsApp or Book a Call (`book.html`). Floating WhatsApp button bottom right.
 
 ## Motion
 - Hero words enter once on load; mesh gradient drifts slowly; flow line undulates.

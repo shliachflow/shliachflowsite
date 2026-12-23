@@ -74,6 +74,22 @@
     }
   });
 
+  /* ── Let's Talk menu: close on outside tap, Escape or choice ── */
+  const talk = document.querySelector('.talk-menu');
+  if (talk) {
+    document.addEventListener('click', function (e) {
+      if (talk.open && (!talk.contains(e.target) || e.target.closest('.talk-panel a'))) talk.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && talk.open) {
+        talk.open = false;
+        talk.querySelector('summary').focus();
+      }
+    });
+    talk.addEventListener('toggle', function () { if (talk.open) closeMobileNav(); });
+    if (hamburger) hamburger.addEventListener('click', function () { talk.open = false; });
+  }
+
   /* ── FAQ accordion ──────────────────────────────────────── */
   const faqItems = document.querySelectorAll('.faq-item');
 
