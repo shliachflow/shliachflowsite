@@ -349,10 +349,11 @@ h3 {
 /* ── Hero ───────────────────────────────────────────────────── */
 .hero {
   position: relative;
-  min-height: 92svh;
+  /* Capped: on tall screens (a phone in desktop mode) an uncapped height leaves a huge empty gap */
+  min-height: min(92svh, 800px);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   overflow: hidden;
   background: var(--color-dark);
 }
@@ -1171,7 +1172,7 @@ h3 {
   .footer-inner        { grid-template-columns: 1fr; }
   .footer-brand        { grid-column: auto; }
 
-  .nav-links, .nav-cta { display: none; }
+  .nav-links { display: none; }
   .nav-hamburger       { display: flex; }
 }
 
@@ -1486,6 +1487,53 @@ p, blockquote, li { text-wrap: pretty; }
 .booking-embed { min-height: 520px; }
 .booking-fallback { font-family: var(--font-ui); font-size: 0.875rem; color: var(--color-text-muted); margin-top: 1.25rem; }
 .booking-fallback a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; font-weight: 600; }
-.booking-alt { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--color-border); }
-.booking-alt h2 { font-size: clamp(1.375rem, 1.5vw + 1rem, 1.875rem); margin-bottom: 1.25rem; }
-.nav-mobile .btn-ghost { border-bottom: 2px solid rgba(255,255,255,0.35); }
+.booking-hero { padding: 104px 0 40px; }
+.booking-hero .contact-actions { margin-top: 1.5rem; }
+.booking-title { font-size: clamp(1.625rem, 2.2vw + 1rem, 2.25rem); margin-bottom: 1.25rem; }
+
+/* Let's Talk: WhatsApp or book a call, always offered together */
+.btn > svg { flex: none; }
+.btn:has(> svg) { gap: 10px; }
+.btn-light { background: var(--color-bg); color: var(--color-dark); }
+.btn-light:hover { background: var(--color-border); }
+.btn-dark { background: var(--color-dark); color: #FFFFFF; }
+.btn-dark:hover { background: #1B2333; }
+.talk-menu { position: relative; }
+.talk-menu summary { list-style: none; gap: 7px; }
+.talk-menu summary::-webkit-details-marker { display: none; }
+.talk-caret { transition: transform 0.15s ease; }
+.talk-menu[open] .talk-caret { transform: rotate(180deg); }
+.talk-panel {
+  position: absolute; top: calc(100% + 10px); right: 0; width: 250px; padding: 8px;
+  background: var(--color-bg); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--color-border);
+}
+.talk-panel a {
+  display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: var(--radius-md);
+  font-family: var(--font-ui); font-size: 1rem; font-weight: 600; line-height: 1.25; color: var(--color-text);
+}
+.talk-panel a:hover, .talk-panel a:focus-visible { background: var(--color-bg-subtle); }
+.talk-panel svg { flex: none; width: 24px; height: 24px; color: var(--color-accent-hover); }
+.talk-panel small { display: block; margin-top: 2px; font-size: 0.8125rem; font-weight: 400; color: var(--color-text-muted); }
+.nav-mobile-talk { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: var(--sp-2); }
+.nav-mobile .nav-mobile-talk .btn { margin: 0; padding: 0.8rem 0.5rem; border: 2px solid transparent; color: var(--color-dark); }
+.hero-ctas { align-items: center; }
+.hero-work { font-family: var(--font-ui); font-weight: 600; font-size: 0.9375rem; color: #FFFFFF; padding: 0.75rem 0.25rem; }
+.hero-work:hover { color: var(--color-accent); }
+@media (min-width: 901px) { .hero-split .hero-sub { font-size: clamp(1.125rem, 1.45vw, 1.375rem); } }
+@media (max-width: 639px) {
+  #nav .nav-inner { gap: 14px; }
+  #nav .talk-menu { margin-left: auto; }
+  .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-ctas .btn { padding-inline: 0.5rem; }
+  .hero-work { grid-column: 1 / -1; justify-self: center; }
+}
+.contact-simple { max-width: 720px; }
+.contact-lede { max-width: 560px; }
+.booking-title, .booking-fallback { max-width: 1040px; margin-inline: auto; }
+@media (max-width: 639px) {
+  #nav .nav-hamburger { align-items: center; justify-content: center; }
+  #nav:not(.nav--scrolled) .logo-img-light { height: 36px; }
+  #nav .nav-inner > a { flex: none; }
+}
+@media (max-width: 359px) { #nav:not(.nav--scrolled) .logo-img-light, #nav.nav--scrolled .logo-img-dark { height: 28px; } }
